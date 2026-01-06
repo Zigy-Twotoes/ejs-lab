@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= lable %></title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+  <h1><%= lable %></h1>
+  <ul>
+    <% dish.forEach(item => { %>
+        <li>
+            <%= item.name %> <%= item.rating === 5 ? '⭐' : '' %> | $<%= item.price %>
+            <ul>
+                <li>
+                    Rating : <%= item.rating %>
+                </li>
+                <li>
+                    <%= item.details %>
+                </li>
+            </ul>
+        </li>     
+    <% }) %>
+  </ul>
+</body>
+</html>

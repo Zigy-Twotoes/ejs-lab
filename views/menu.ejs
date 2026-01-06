@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+  <h1>Full Menu</h1>
+  <h2>Mains</h2>
+  <ul>
+    <% mainItem.forEach((main, index) => { %>    
+        <li>
+            <%= main.name  %> <%= main.rating === 5 ? '⭐' : '' %> | $<%= main.price %>
+            <ul>
+                <li>
+                    Rating : <%= main.rating %>
+                </li>
+                <li>
+                    <%= main.details %>
+                </li>
+            </ul>
+        </li>
+    <% }); %>
+  </ul>
+  <h2>Sides</h2>
+  <ul>
+    <% sideItem.forEach((side, index) => { %>
+        <li>
+            <%= side.name %> <%= side.rating === 5 ? '⭐' : '' %> | $<%= side.price %>
+            <ul>
+                <li>
+                    Rating : <%= side.rating %>
+                </li>
+                <li>
+                    <%= side.details %>
+                </li>
+            </ul>
+        </li>
+    <% }); %>
+  </ul>
+  <h2>Desserts</h2>
+  <ul>
+    <% dessertItem.forEach((dessert, index) => { %>
+        <li>
+            <%= dessert.name %> <%= dessert.rating === 5 ? '⭐' : '' %> | $<%= dessert.price %>
+            <ul>
+                <li>
+                    Rating : <%= dessert.rating %>
+                </li>
+                <li>
+                    <%= dessert.details %>
+                </li>
+            </ul>
+        </li>
+     
+    <% }); %>
+  </ul>
+  
+</body>
+</html>
